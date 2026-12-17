@@ -1,48 +1,57 @@
-<!DOCTYPE html>
-<html lang="ko" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-151750837-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-151750837-1');
-    </script>
-
-  </head>
-  <body>
-    <style>
-    body{
-      background-color: #E0DFDE;
-    }
-
-     .header{
-       border-bottom: solid 1px;
-       padding-bottom: 3px;
-       font-size: 30px;
-     }
-
-     .headerbutton{
-       border-radius: 5px;
-       background-color: #193D61;
-       font-size: 30px;
-       color: #FF8869;
-       border: solid 0.1px;
-       margin-top: 2px;
-     }
-    </style>
-    <div class="header">
-    <span class="span1">welcome to my web page</span>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Songs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="library">
+    <header><h2>MY SONGS</h2><a href="black.html">블랙 화면</a></header>
+    <div class="tools"><button id="add">+ 곡 추가</button><button id="logout" hidden>로그아웃</button></div>
+    <input id="q" type="search" placeholder="아티스트 · 곡 검색" aria-label="검색">
+    <div id="artists" class="scroll"></div>
+  </section>
+  <section class="tracks">
+    <h1 id="artistName"></h1>
+    <div id="songs" class="scroll" data-art="1"></div>
+  </section>
+  <section class="player">
+    <div class="video"><div id="video"></div></div>
+    <div class="now">
+      <b id="nowTitle">곡을 선택하세요</b>
+      <span id="nowArtist"></span>
+      <a id="ytm" target="_blank" rel="noopener" hidden>YouTube Music에서 열기 ↗</a>
+      <span id="note"></span>
     </div>
-    <div class="body1">
-      <input class="headerbutton" type="button" value="구매 노래 목록" onclick="location.href='mysonglist.html'" ><span>이때까지 구매한 저의 노래들을 정리 했습니다.</span><p>
-      <input class="headerbutton" type="button" value="화면 보호기 화면 (블랙)" onclick="location.href='black.html'"><span>#000000 값의 진짜로 검은색의 공간 입니다 OLED 디스플레이를 사용하는 사용자를 위한 화면 보호기죠.</p>
-    </div>
-
-  </body>
+  </section>
+  <dialog id="loginDialog" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <h3 id="loginTitle">로그인</h3>
+      <label for="answer" id="question"></label>
+      <input id="answer" autocomplete="off">
+      <p id="loginMsg" role="alert"></p>
+      <div class="actions"><button type="button" data-close>취소</button><button class="primary">확인</button></div>
+    </form>
+  </dialog>
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <form id="addForm">
+      <h3 id="addTitle">곡 추가</h3>
+      <label>유튜브 링크<input id="link" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></label>
+      <label>아티스트<input id="newArtist" autocomplete="off"></label>
+      <label>노래 제목<input id="newTitle" autocomplete="off"></label>
+      <div id="tokenBox">
+        <label>GitHub 토큰 (처음 한 번)<input id="token" type="password" autocomplete="off"></label>
+        <p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">토큰 만들기 ↗</a> · colorise/colorise 저장소만, Contents: Read and write. 이 브라우저에 저장됩니다.</p>
+      </div>
+      <button type="button" id="forget" class="hint">저장된 토큰 지우기</button>
+      <p id="addMsg" role="status"></p>
+      <div class="actions"><button type="button" data-close>취소</button><button class="primary" id="save">추가</button></div>
+    </form>
+  </dialog>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
 </html>
-</style>

@@ -1,0 +1,44 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;color-scheme:dark;background:#0b0b10;color:#eee;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-columns:260px minmax(0,1fr) 40%;grid-template-rows:minmax(0,1fr);gap:12px;padding:12px}
+section{background:#15151d;border-radius:16px;display:flex;flex-direction:column;padding:16px;min-height:0;min-width:0;gap:12px}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;text-align:left}button:disabled{opacity:.4;cursor:default}
+a{color:#b6a4ff}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}header a{font-size:12px}
+h1{font-size:34px}h2{font-size:14px;letter-spacing:.2em;color:#7c5cff}
+#q{background:#23232f;border-radius:99px;padding:9px 14px;width:100%}
+.scroll{overflow:auto;min-height:0}
+.artist,.song{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px}
+.artist:hover,.song:hover{background:#22222e}
+.artist.on{background:#7c5cff}.song.on{background:#7c5cff33;color:#b6a4ff}
+.name,.title{flex:1;min-width:0}.count,.no{font-size:12px;opacity:.5}.tag{font-size:11px;opacity:.6}
+.song img{width:64px;aspect-ratio:16/9;border-radius:6px}
+.video{aspect-ratio:16/9;width:100%;flex:none;background:#000;border-radius:12px;overflow:hidden}.video>*{width:100%;height:100%;display:block}
+.now{display:flex;flex-direction:column;gap:6px}.now b{font-size:22px}
+#note{font-size:12px;color:#ff8a75}
+
+[hidden]{display:none!important}
+.tools{display:flex;gap:8px}
+.tools button,.actions button{border-radius:99px;padding:8px 16px;background:#23232f;text-align:center}
+#add,.actions .primary{background:#7c5cff}
+dialog{margin:auto;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#15151d;color:#eee;border:1px solid #2c2c3b;border-radius:16px;padding:22px}
+dialog::backdrop{background:#000b}
+dialog form,#tokenBox{display:flex;flex-direction:column;gap:12px}
+dialog label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+dialog input{background:#23232f;border-radius:10px;padding:10px 12px;width:100%}
+dialog p{font-size:13px;color:#b9b9c9}dialog p:empty{display:none}
+.hint{font-size:12px}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+
+@media (max-width:860px){
+  body{display:flex;flex-direction:column;gap:8px;padding:8px}
+  section{padding:10px;gap:8px;border-radius:12px}
+  .player{order:-1;flex:none}
+  .library{flex:none}
+  .tracks{flex:1}
+  #artists{display:flex;gap:6px}
+  .artist{flex:none;width:auto;background:#23232f;border-radius:99px;padding:7px 14px;white-space:nowrap}
+  h1{font-size:22px}
+  .now{gap:2px}.now b{font-size:16px}
+}
+@media (max-width:860px) and (max-height:520px){.video{width:auto;height:35dvh;align-self:center}}
