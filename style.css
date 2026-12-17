@@ -26,8 +26,10 @@ dialog::backdrop{background:#000b}
 dialog form,#tokenBox{display:flex;flex-direction:column;gap:12px}
 dialog label{display:flex;flex-direction:column;gap:6px;font-size:14px}
 dialog input{background:#23232f;border-radius:10px;padding:10px 12px;width:100%}
+dialog input.invalid{outline:2px solid #ff6b5e}
 dialog p{font-size:13px;color:#b9b9c9}dialog p:empty{display:none}
 .hint{font-size:12px}
+.actions button:disabled{cursor:not-allowed}
 .actions{display:flex;justify-content:flex-end;gap:8px}
 
 @media (max-width:860px){

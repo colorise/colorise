@@ -105,8 +105,15 @@
     $("tokenBox").hidden = !!localStorage.getItem("ghToken");
     $("forget").hidden = !localStorage.getItem("ghToken");
   }
+  // 유튜브 영상으로 확인된 링크만 추가할 수 있음
+  function check(message, rejected = false) {
+    $("addMsg").textContent = message;
+    $("link").classList.toggle("invalid", rejected);
+    $("link").setAttribute("aria-invalid", rejected);
+    $("save").disabled = !found;
+  }
   function openAdd() {
-    $("addForm").reset(); found = null; $("addMsg").textContent = ""; sync(); $("addDialog").showModal();
+    $("addForm").reset(); found = null; check(""); $("addMsg").textContent = ""; sync(); $("addDialog").showModal();
   }
   $("add").onclick = () => {
     if (loggedIn()) return openAdd();
@@ -126,8 +133,9 @@
   $("link").oninput = async () => {
     const id = videoId($("link").value.trim());
     found = null; $("newArtist").value = ""; $("newTitle").value = "";
-    if (!id) { $("addMsg").textContent = $("link").value ? "유튜브 영상 링크를 넣어 주세요." : ""; return; }
-    $("addMsg").textContent = "영상 정보를 읽는 중...";
+    const typed = $("link").value.trim();
+    if (!id) return check(typed ? "유튜브 영상 링크가 아니어서 추가할 수 없어요." : "", !!typed);
+    check("영상 정보를 읽는 중...");
     try {
       const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id));
       if (!r.ok) throw 0;
@@ -136,16 +144,17 @@
       const g = guess(v.title, v.author_name);
       $("newArtist").value = existing(g.artist)?.name || g.artist; $("newTitle").value = g.title;
       found = { id, yt: v.title, ch: v.author_name, official: / - Topic$|VEVO$|official/i.test(v.author_name) || key(v.author_name) === key(g.artist) };
-      $("addMsg").textContent = "자동으로 채웠어요. 틀린 부분은 고쳐 주세요.";
+      check("자동으로 채웠어요. 틀린 부분은 고쳐 주세요.");
     } catch {
-      $("addMsg").textContent = "영상 정보를 읽지 못했어요. 비공개이거나 퍼가기가 막힌 영상일 수 있어요.";
+      if (videoId($("link").value.trim()) !== id) return;
+      check("영상을 확인할 수 없어 추가할 수 없어요. 없는 영상이거나 비공개, 퍼가기가 막힌 영상일 수 있어요.", true);
     }
   };
   $("addForm").onsubmit = async e => {
     e.preventDefault();
     if (!loggedIn()) return;
     const id = videoId($("link").value.trim()), typed = $("newArtist").value.trim(), title = $("newTitle").value.trim();
-    if (!found || found.id !== id) { $("addMsg").textContent = "먼저 유튜브 링크를 넣어 영상을 확인해 주세요."; return; }
+    if (!found || found.id !== id) { return check("유튜브 영상 링크가 아니면 추가할 수 없어요.", true); }
     if (!typed || !title) { $("addMsg").textContent = "아티스트와 노래 제목을 채워 주세요."; return; }
     const artist = existing(typed)?.name || typed, song = { title, ...found };
     if (existing(artist)?.songs.some(s => s.id === id || key(s.title) === key(title))) { $("addMsg").textContent = "이미 목록에 있는 곡이에요."; return; }
@@ -160,7 +169,7 @@
       $("addDialog").close();
     } catch (err) {
       $("addMsg").textContent = err.message; sync();
-    } finally { $("save").disabled = false; }
+    } finally { $("save").disabled = !found; }
   };
   sync();
 })();
